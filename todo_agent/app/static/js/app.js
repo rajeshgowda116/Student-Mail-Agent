@@ -21,6 +21,7 @@ const elements = {
 };
 
 let tasks = [];
+let isPywebviewReady = false;
 
 document.addEventListener("DOMContentLoaded", () => {
     updateGreeting();
@@ -28,15 +29,42 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchTasks();
 });
 
+window.addEventListener("pywebviewready", () => {
+    isPywebviewReady = true;
+});
+
 function bindActions() {
-    elements.openAppButton.addEventListener("click", () => {
-        console.log("Full application will be added in a later phase.");
-        showMessage("Full application will be added in a later phase.");
+    elements.openAppButton.addEventListener("click", async () => {
+        if (await callDesktopApi("open_full_app")) {
+            return;
+        }
+
+        showMessage("Open App is available in the desktop window.");
     });
 
-    elements.dismissButton.addEventListener("click", () => {
+    elements.dismissButton.addEventListener("click", async () => {
+        if (await callDesktopApi("hide_window")) {
+            return;
+        }
+
         elements.sidePanel.classList.add("is-hidden");
     });
+}
+
+async function callDesktopApi(methodName) {
+    const desktopApi = window.pywebview?.api;
+
+    if (!isPywebviewReady || !desktopApi || typeof desktopApi[methodName] !== "function") {
+        return false;
+    }
+
+    try {
+        await desktopApi[methodName]();
+        return true;
+    } catch (error) {
+        console.error(`Desktop API call failed: ${methodName}`, error);
+        return false;
+    }
 }
 
 async function fetchTasks() {

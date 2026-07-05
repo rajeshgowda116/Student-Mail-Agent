@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Gmail To-Do Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <main class="desktop-shell">
+        <section class="side-panel" id="sidePanel" aria-label="AI productivity side panel">
+            <header class="panel-header">
+                <div>
+                    <p class="eyebrow" id="currentDate">Today</p>
+                    <h1 id="greeting">Good Morning</h1>
+                    <p class="subtitle">Here is what needs your attention.</p>
+                </div>
+                <div class="status-orb" aria-hidden="true"></div>
+            </header>
+
+            <section class="stats-grid" aria-label="Task statistics">
+                <article class="stat-card">
+                    <span class="stat-label">Today's Tasks</span>
+                    <strong id="todayCount">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Upcoming</span>
+                    <strong id="upcomingCount">0</strong>
+                </article>
+                <article class="stat-card stat-warning">
+                    <span class="stat-label">Overdue</span>
+                    <strong id="overdueCount">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Completed</span>
+                    <strong id="completedCount">0</strong>
+                </article>
+            </section>
+
+            <div class="message-area" id="messageArea" role="status">Loading tasks...</div>
+
+            <section class="task-section">
+                <div class="section-title">
+                    <h2>Today's Tasks</h2>
+                    <span id="todayMeta">Now</span>
+                </div>
+                <div class="task-list" id="todayTasks"></div>
+            </section>
+
+            <section class="task-section">
+                <div class="section-title">
+                    <h2>Upcoming Deadlines</h2>
+                    <span>Next</span>
+                </div>
+                <div class="task-list compact-list" id="upcomingTasks"></div>
+            </section>
+
+            <section class="task-section">
+                <div class="section-title">
+                    <h2>Overdue Tasks</h2>
+                    <span>Review</span>
+                </div>
+                <div class="task-list compact-list" id="overdueTasks"></div>
+            </section>
+
+            <section class="task-section">
+                <div class="section-title">
+                    <h2>New Email Summaries</h2>
+                    <span>Later</span>
+                </div>
+                <article class="placeholder-card">
+                    Email summaries will appear here after Gmail integration.
+                </article>
+            </section>
+
+            <footer class="panel-actions">
+                <button class="button button-primary" id="openAppButton" type="button">Open App</button>
+                <button class="button button-muted" id="dismissButton" type="button">Dismiss</button>
+            </footer>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

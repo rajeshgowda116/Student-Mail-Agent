@@ -23,17 +23,17 @@ SCREEN_MARGIN = 24
 
 class DesktopAPI:
     def __init__(self) -> None:
-        self.window: webview.Window | None = None
+        self._window: webview.Window | None = None
 
     def set_window(self, window: webview.Window) -> None:
-        self.window = window
+        self._window = window
 
     def hide_window(self) -> dict[str, str]:
-        if self.window is None:
+        if self._window is None:
             return {"status": "error", "message": "Desktop window is not ready."}
 
         try:
-            self.window.hide()
+            self._window.hide()
             print("Side panel hidden.")
             return {"status": "ok"}
         except Exception as exc:
@@ -41,17 +41,27 @@ class DesktopAPI:
             return {"status": "error", "message": str(exc)}
 
     def open_full_app(self) -> dict[str, str]:
-        if self.window is None:
+        if self._window is None:
             return {"status": "error", "message": "Desktop window is not ready."}
 
         try:
             width, height, x_position, y_position = get_full_app_geometry()
-            self.window.resize(width, height)
-            self.window.move(x_position, y_position)
+            self._window.resize(width, height)
+            self._window.move(x_position, y_position)
             print("Expanded desktop window to full app mode.")
             return {"status": "ok"}
         except Exception as exc:
             print(f"Could not resize desktop window: {exc}")
+            return {"status": "error", "message": str(exc)}
+
+    def open_in_browser(self, url: str) -> dict[str, str]:
+        import webbrowser
+        try:
+            webbrowser.open(url)
+            print(f"Opened URL in system browser: {url}")
+            return {"status": "ok"}
+        except Exception as exc:
+            print(f"Could not open URL {url}: {exc}")
             return {"status": "error", "message": str(exc)}
 
 
@@ -177,7 +187,7 @@ def main() -> None:
 
         webview.start(
             gui="edgechromium",
-            debug=True
+            debug=False
         )
 
     except Exception as exc:

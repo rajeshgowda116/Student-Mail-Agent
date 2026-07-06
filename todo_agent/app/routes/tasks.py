@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app import crud, schemas
 from app.database import get_db
+from app.services.priority_service import recalculate_task_priorities
 
 
 router = APIRouter(prefix="/tasks", tags=["Tasks"])
@@ -16,6 +17,12 @@ def create_task(task: schemas.TaskCreate, db: Session = Depends(get_db)):
 @router.get("", response_model=list[schemas.TaskResponse])
 def get_all_tasks(db: Session = Depends(get_db)):
     return crud.get_all_tasks(db)
+
+
+@router.post("/recalculate-priorities")
+def recalculate_priorities(db: Session = Depends(get_db)):
+    updated_count = recalculate_task_priorities(db)
+    return {"updated": updated_count}
 
 
 @router.get("/{task_id}", response_model=schemas.TaskResponse)

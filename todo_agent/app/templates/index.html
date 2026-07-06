@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Gmail To-Do Agent</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=20260706-settings-btn">
 </head>
 <body>
     <main class="desktop-shell">
@@ -15,71 +15,149 @@
                     <h1 id="greeting">Good Morning</h1>
                     <p class="subtitle">Here is what needs your attention.</p>
                 </div>
-                <div class="status-orb" aria-hidden="true"></div>
+                <div class="header-actions">
+                    <button class="icon-button" id="settingsToggleBtn" type="button" aria-label="Settings">⚙️</button>
+                    <div class="status-orb" aria-hidden="true"></div>
+                </div>
             </header>
 
-            <section class="stats-grid" aria-label="Task statistics">
-                <article class="stat-card">
-                    <span class="stat-label">Today's Tasks</span>
-                    <strong id="todayCount">0</strong>
-                </article>
-                <article class="stat-card">
-                    <span class="stat-label">Upcoming</span>
-                    <strong id="upcomingCount">0</strong>
-                </article>
-                <article class="stat-card stat-warning">
-                    <span class="stat-label">Overdue</span>
-                    <strong id="overdueCount">0</strong>
-                </article>
-                <article class="stat-card">
-                    <span class="stat-label">Completed</span>
-                    <strong id="completedCount">0</strong>
-                </article>
-            </section>
+            <div id="dashboardView">
+                <section class="stats-grid" aria-label="Task statistics">
+                    <article class="stat-card">
+                        <span class="stat-label">Open Tasks</span>
+                        <strong id="todayCount">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Upcoming</span>
+                        <strong id="upcomingCount">0</strong>
+                    </article>
+                    <article class="stat-card stat-warning">
+                        <span class="stat-label">Overdue</span>
+                        <strong id="overdueCount">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Completed</span>
+                        <strong id="completedCount">0</strong>
+                    </article>
+                </section>
 
-            <div class="message-area" id="messageArea" role="status">Loading tasks...</div>
+                <div class="message-area" id="messageArea" role="status">Loading tasks...</div>
 
-            <section class="task-section">
+                <section class="task-section">
+                    <div class="section-title">
+                        <h2>Priority Tasks</h2>
+                        <span id="priorityTasksMeta">Active</span>
+                    </div>
+                    <div class="task-list" id="priorityTasksList"></div>
+                </section>
+
+                <section class="task-section">
+                    <div class="section-title">
+                        <h2>Latest Gmail</h2>
+                        <span id="latestEmailsMeta">Inbox</span>
+                    </div>
+                    <div class="task-list compact-list" id="latestEmailsList"></div>
+                </section>
+            </div>
+
+            <section class="settings-panel is-hidden" aria-label="Agent settings">
                 <div class="section-title">
-                    <h2>Today's Tasks</h2>
-                    <span id="todayMeta">Now</span>
+                    <h2>Settings</h2>
+                    <span id="settingsStatus">Ready</span>
                 </div>
-                <div class="task-list" id="todayTasks"></div>
-            </section>
 
-            <section class="task-section">
-                <div class="section-title">
-                    <h2>Upcoming Deadlines</h2>
-                    <span>Next</span>
-                </div>
-                <div class="task-list compact-list" id="upcomingTasks"></div>
-            </section>
+                <div class="settings-grid">
+                    <label class="toggle-row">
+                        <span>
+                            <strong>Gmail Sync</strong>
+                            <small>Run automatic Gmail checks.</small>
+                        </span>
+                        <input id="gmailSyncEnabled" type="checkbox">
+                    </label>
 
-            <section class="task-section">
-                <div class="section-title">
-                    <h2>Overdue Tasks</h2>
-                    <span>Review</span>
-                </div>
-                <div class="task-list compact-list" id="overdueTasks"></div>
-            </section>
+                    <label class="field-row">
+                        <span>Sync Every</span>
+                        <select id="gmailSyncInterval">
+                            <option value="5">5 min</option>
+                            <option value="15">15 min</option>
+                            <option value="30">30 min</option>
+                            <option value="60">1 hour</option>
+                        </select>
+                    </label>
 
-            <section class="task-section">
-                <div class="section-title">
-                    <h2>New Email Summaries</h2>
-                    <span>Later</span>
+                    <label class="field-row">
+                        <span>Query</span>
+                        <input id="gmailQuery" type="text" placeholder="is:unread" class="text-input">
+                    </label>
+
+                    <label class="toggle-row">
+                        <span>
+                            <strong>Mark as Read</strong>
+                            <small>Mark processed emails as read.</small>
+                        </span>
+                        <input id="gmailMarkAsRead" type="checkbox">
+                    </label>
+
+                    <label class="toggle-row">
+                        <span>
+                            <strong>Reminders</strong>
+                            <small>Use due-date reminder timing.</small>
+                        </span>
+                        <input id="reminderEnabled" type="checkbox">
+                    </label>
+
+                    <label class="field-row">
+                        <span>Remind Before</span>
+                        <select id="reminderMinutes">
+                            <option value="0">At due time</option>
+                            <option value="15">15 min</option>
+                            <option value="30">30 min</option>
+                            <option value="60">1 hour</option>
+                            <option value="1440">1 day</option>
+                        </select>
+                    </label>
+
+                    <label class="toggle-row">
+                        <span>
+                            <strong>Start With Windows</strong>
+                            <small>Open the side panel after sign-in.</small>
+                        </span>
+                        <input id="startupEnabled" type="checkbox">
+                    </label>
+
+                    <label class="toggle-row">
+                        <span>
+                            <strong>Dark Mode</strong>
+                            <small>Use a low-light panel theme.</small>
+                        </span>
+                        <input id="darkMode" type="checkbox">
+                    </label>
+
+                    <label class="field-row">
+                        <span>Display Duration</span>
+                        <select id="displayDuration">
+                            <option value="5">5 min</option>
+                            <option value="10">10 min</option>
+                            <option value="15">15 min</option>
+                            <option value="30">30 min</option>
+                        </select>
+                    </label>
                 </div>
-                <article class="placeholder-card">
-                    Email summaries will appear here after Gmail integration.
-                </article>
+
+                <div class="settings-actions">
+                    <button class="button button-primary" id="syncGmailButton" type="button" onclick="syncGmailNow()">Sync Gmail Now</button>
+                    <button class="button button-muted" id="saveSettingsButton" type="button">Save Settings</button>
+                </div>
             </section>
 
             <footer class="panel-actions">
                 <button class="button button-primary" id="openAppButton" type="button">Open App</button>
+                <button class="button button-muted" id="refreshButton" type="button">Refresh</button>
                 <button class="button button-muted" id="dismissButton" type="button">Dismiss</button>
             </footer>
         </section>
     </main>
 
-    <script src="/static/js/app.js"></script>
+    <script src="/static/js/app.js?v=20260706-autosync-v2"></script>
 </body>
 </html>
